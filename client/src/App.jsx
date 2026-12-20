@@ -9,6 +9,7 @@ import ApplicationForm from './components/ApplicationForm.jsx';
 import ApplicationList from './components/ApplicationList.jsx';
 import FilterBar from './components/FilterBar.jsx';
 import ConfirmDialog from './components/ConfirmDialog.jsx';
+import TopBar from './components/TopBar.jsx';
 
 function App() {
   const [applications, setApplications] = useState([]);
@@ -61,28 +62,30 @@ function App() {
 
   return (
     <>
-      <header className="site-header">
-        <div className="header-inner">
-          <h1>Job Application Tracker</h1>
-          <p>Keep every application, status and follow-up in one place.</p>
-        </div>
-      </header>
+      <TopBar applications={applications} />
       <main className="container">
-      {error && <p className="error">{error}</p>}
-      {/* The key resets the form when switching between add and edit */}
-      <ApplicationForm
-        key={editing ? editing._id : 'new'}
-        application={editing}
-        onSave={handleSave}
-        onCancel={() => setEditing(null)}
-      />
-      <FilterBar
-        status={status}
-        search={search}
-        onStatusChange={setStatus}
-        onSearchChange={setSearch}
-      />
-      <ApplicationList applications={applications} onEdit={setEditing} onDelete={setToDelete} />
+        {error && <p className="error">{error}</p>}
+        {/* Two columns on desktop: form on the left, filters and list on the right */}
+        <div className="layout">
+          <aside className="sidebar">
+            {/* The key resets the form when switching between add and edit */}
+            <ApplicationForm
+              key={editing ? editing._id : 'new'}
+              application={editing}
+              onSave={handleSave}
+              onCancel={() => setEditing(null)}
+            />
+          </aside>
+          <section className="content">
+            <FilterBar
+              status={status}
+              search={search}
+              onStatusChange={setStatus}
+              onSearchChange={setSearch}
+            />
+            <ApplicationList applications={applications} onEdit={setEditing} onDelete={setToDelete} />
+          </section>
+        </div>
       </main>
       {toDelete && (
         <ConfirmDialog

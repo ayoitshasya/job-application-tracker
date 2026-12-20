@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { STATUSES } from './FilterBar.jsx';
 
-const today = () => new Date().toISOString().slice(0, 10);
+// Today's date as YYYY-MM-DD in the user's local time (the format a date input needs).
+const today = () => {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
 
 // Form used for both adding and editing. Pass `application` to edit one.
 function ApplicationForm({ application, onSave, onCancel }) {
@@ -26,13 +31,13 @@ function ApplicationForm({ application, onSave, onCancel }) {
     <form className="application-form" onSubmit={submit}>
       <h2>{application ? 'Edit application' : 'Add application'}</h2>
 
-      <div className="field">
+      <div className="field full">
         <label htmlFor="company">Company</label>
-        <input id="company" name="company" placeholder="Acme Inc." value={form.company} onChange={change} required />
+        <input id="company" name="company" placeholder="Frigga Cloud Labs" value={form.company} onChange={change} required />
       </div>
-      <div className="field">
+      <div className="field full">
         <label htmlFor="role">Role</label>
-        <input id="role" name="role" placeholder="Frontend Developer" value={form.role} onChange={change} required />
+        <input id="role" name="role" placeholder="Software Developer" value={form.role} onChange={change} required />
       </div>
       <div className="field">
         <label htmlFor="status">Status</label>
