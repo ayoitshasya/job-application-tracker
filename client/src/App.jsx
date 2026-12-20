@@ -8,6 +8,7 @@ import {
 import ApplicationForm from './components/ApplicationForm.jsx';
 import ApplicationList from './components/ApplicationList.jsx';
 import FilterBar from './components/FilterBar.jsx';
+import ConfirmDialog from './components/ConfirmDialog.jsx';
 
 function App() {
   const [applications, setApplications] = useState([]);
@@ -15,6 +16,7 @@ function App() {
   const [search, setSearch] = useState('');
   const [editing, setEditing] = useState(null); // the application being edited, if any
   const [error, setError] = useState('');
+  const [toDelete, setToDelete] = useState(null); // the application waiting for delete confirmation
 
   // Load the list again whenever the filters change.
   const load = async () => {
@@ -45,8 +47,10 @@ function App() {
     }
   };
 
-  const handleDelete = async (application) => {
-    if (!window.confirm(`Delete ${application.company} - ${application.role}?`)) return;
+  // Delete runs only after the user confirms in the dialog.
+  const confirmDelete = async () => {
+    const application = toDelete;
+    setToDelete(null);
     try {
       await deleteApplication(application._id);
       await load();
@@ -78,8 +82,15 @@ function App() {
         onStatusChange={setStatus}
         onSearchChange={setSearch}
       />
-      <ApplicationList applications={applications} onEdit={setEditing} onDelete={handleDelete} />
+      <ApplicationList applications={applications} onEdit={setEditing} onDelete={setToDelete} />
       </main>
+      {toDelete && (
+        <ConfirmDialog
+          application={toDelete}
+          onConfirm={confirmDelete}
+          onCancel={() => setToDelete(null)}
+        />
+      )}
     </>
   );
 }
