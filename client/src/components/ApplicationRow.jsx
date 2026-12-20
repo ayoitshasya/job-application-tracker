@@ -1,5 +1,12 @@
 import { isStale } from '../utils/isStale.js';
 
+// Format a date as dd/mm/yyyy in UTC, so it never shifts by a day with the time zone.
+function formatDate(value) {
+  const d = new Date(value);
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`;
+}
+
 // One application, laid out like a table row:
 // company and role | date applied | status badge | actions.
 // A second, smaller line holds the extra details.
@@ -13,7 +20,7 @@ function ApplicationRow({ application, onEdit, onDelete }) {
         <strong className="row-title">
           {application.company} <span className="row-role">- {application.role}</span>
         </strong>
-        <span className="row-date">{new Date(application.dateApplied).toLocaleDateString()}</span>
+        <span className="row-date">{formatDate(application.dateApplied)}</span>
         <span className={`badge badge-${statusClass}`}>{application.status}</span>
         <div className="row-actions">
           <button className="btn-secondary" onClick={() => onEdit(application)}>
@@ -27,7 +34,7 @@ function ApplicationRow({ application, onEdit, onDelete }) {
 
       <div className="row-details">
         {stale && <span className="stale-label">🕒 No update for 7+ days</span>}
-        <span>Updated {new Date(application.lastUpdated).toLocaleDateString()}</span>
+        <span>Updated {formatDate(application.lastUpdated)}</span>
         {application.jobLink && (
           <a href={application.jobLink} target="_blank" rel="noreferrer">
             Job link

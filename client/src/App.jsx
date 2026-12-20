@@ -18,6 +18,7 @@ function App() {
   const [editing, setEditing] = useState(null); // the application being edited, if any
   const [error, setError] = useState('');
   const [toDelete, setToDelete] = useState(null); // the application waiting for delete confirmation
+  const [addCount, setAddCount] = useState(0); // goes up after each successful add, to reset the form
 
   // Load the list again whenever the filters change.
   const load = async () => {
@@ -41,6 +42,7 @@ function App() {
         setEditing(null);
       } else {
         await createApplication(data);
+        setAddCount((n) => n + 1); // only reached if the add succeeded
       }
       await load();
     } catch (err) {
@@ -54,6 +56,8 @@ function App() {
     setToDelete(null);
     try {
       await deleteApplication(application._id);
+      // If this application was open in the form, go back to Add application.
+      if (editing && editing._id === application._id) setEditing(null);
       await load();
     } catch (err) {
       setError(err.message);
@@ -70,7 +74,7 @@ function App() {
           <aside className="sidebar">
             {/* The key resets the form when switching between add and edit */}
             <ApplicationForm
-              key={editing ? editing._id : 'new'}
+              key={editing ? editing._id : `new-${addCount}`}
               application={editing}
               onSave={handleSave}
               onCancel={() => setEditing(null)}
