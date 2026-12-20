@@ -1,5 +1,7 @@
 # Job Application Tracker
 
+[![CI](https://github.com/ayoitshasya/job-application-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/ayoitshasya/job-application-tracker/actions/workflows/ci.yml)
+
 A simple MERN app (MongoDB, Express, React, Node) for tracking job applications. You can add, view, edit and delete applications, filter by status, search by company or role, and spot applications that need a follow-up.
 
 ## Tech stack
@@ -111,6 +113,18 @@ npm run dev
 ```
 
 Open http://localhost:5173. In development the client sends `/api` requests to the server on port 5000.
+
+## Run with Docker
+
+```bash
+docker compose up --build
+```
+
+Then open http://localhost:8080. To stop everything:
+
+```bash
+docker compose down
+```
 
 ## Tests
 
