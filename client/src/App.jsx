@@ -1,0 +1,80 @@
+import { useEffect, useState } from 'react';
+import {
+  getApplications,
+  createApplication,
+  updateApplication,
+  deleteApplication,
+} from './api/applications.js';
+import ApplicationForm from './components/ApplicationForm.jsx';
+import ApplicationList from './components/ApplicationList.jsx';
+import FilterBar from './components/FilterBar.jsx';
+
+function App() {
+  const [applications, setApplications] = useState([]);
+  const [status, setStatus] = useState('');
+  const [search, setSearch] = useState('');
+  const [editing, setEditing] = useState(null); // the application being edited, if any
+  const [error, setError] = useState('');
+
+  // Load the list again whenever the filters change.
+  const load = async () => {
+    try {
+      setApplications(await getApplications({ status, search }));
+      setError('');
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  useEffect(() => {
+    load();
+  }, [status, search]);
+
+  // Create a new application, or save changes to the one being edited.
+  const handleSave = async (data) => {
+    try {
+      if (editing) {
+        await updateApplication(editing._id, data);
+        setEditing(null);
+      } else {
+        await createApplication(data);
+      }
+      await load();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const handleDelete = async (application) => {
+    if (!window.confirm(`Delete ${application.company} - ${application.role}?`)) return;
+    try {
+      await deleteApplication(application._id);
+      await load();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  return (
+    <div className="container">
+      <h1>Job Application Tracker</h1>
+      {error && <p className="error">{error}</p>}
+      {/* The key resets the form when switching between add and edit */}
+      <ApplicationForm
+        key={editing ? editing._id : 'new'}
+        application={editing}
+        onSave={handleSave}
+        onCancel={() => setEditing(null)}
+      />
+      <FilterBar
+        status={status}
+        search={search}
+        onStatusChange={setStatus}
+        onSearchChange={setSearch}
+      />
+      <ApplicationList applications={applications} onEdit={setEditing} onDelete={handleDelete} />
+    </div>
+  );
+}
+
+export default App;
