@@ -54,6 +54,61 @@ describe('POST /api/applications', () => {
     const res = await request(app).post('/api/applications').send({ ...sample, jobLink: 'not a url' });
     expect(res.status).toBe(400);
   });
+
+  it('rejects an ftp:// job link but accepts https://', async () => {
+    const ftp = await request(app)
+      .post('/api/applications')
+      .send({ ...sample, jobLink: 'ftp://example.com/job' });
+    expect(ftp.status).toBe(400);
+    expect(ftp.body.errors[0].field).toBe('jobLink');
+
+    const https = await request(app)
+      .post('/api/applications')
+      .send({ ...sample, jobLink: 'https://example.com/job' });
+    expect(https.status).toBe(201);
+  });
+
+  // Each field accepts exactly its maximum length and rejects one more.
+  it.each([
+    ['company', 100, 'company must be 100 characters or fewer'],
+    ['role', 100, 'role must be 100 characters or fewer'],
+    ['notes', 1000, 'notes must be 1000 characters or fewer'],
+  ])('limits %s to %i characters', async (field, max, message) => {
+    const ok = await request(app)
+      .post('/api/applications')
+      .send({ ...sample, [field]: 'a'.repeat(max) });
+    expect(ok.status).toBe(201);
+
+    const tooLong = await request(app)
+      .post('/api/applications')
+      .send({ ...sample, [field]: 'a'.repeat(max + 1) });
+    expect(tooLong.status).toBe(400);
+    expect(tooLong.body.errors.map((e) => e.message)).toContain(message);
+  });
+
+  it('limits jobLink to 2048 characters', async () => {
+    const prefix = 'https://example.com/';
+    const ok = await request(app)
+      .post('/api/applications')
+      .send({ ...sample, jobLink: prefix + 'a'.repeat(2048 - prefix.length) });
+    expect(ok.status).toBe(201);
+
+    const tooLong = await request(app)
+      .post('/api/applications')
+      .send({ ...sample, jobLink: prefix + 'a'.repeat(2049 - prefix.length) });
+    expect(tooLong.status).toBe(400);
+    expect(tooLong.body.errors.map((e) => e.message)).toContain(
+      'jobLink must be 2048 characters or fewer'
+    );
+  });
+
+  it('applies the length limits when updating too', async () => {
+    const created = await Application.create(sample);
+    const res = await request(app)
+      .put(`/api/applications/${created._id}`)
+      .send({ notes: 'a'.repeat(1001) });
+    expect(res.status).toBe(400);
+  });
 });
 
 describe('GET /api/applications', () => {

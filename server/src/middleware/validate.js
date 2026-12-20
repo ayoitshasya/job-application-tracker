@@ -18,15 +18,34 @@ const fieldRules = (required) => {
     return required ? rule.exists({ values: 'falsy' }).withMessage(`${field} is required`) : rule.optional();
   };
   return [
-    text('company').isString().trim().notEmpty().withMessage('company is required'),
-    text('role').isString().trim().notEmpty().withMessage('role is required'),
+    text('company')
+      .isString()
+      .trim()
+      .notEmpty()
+      .withMessage('company is required')
+      .isLength({ max: 100 })
+      .withMessage('company must be 100 characters or fewer'),
+    text('role')
+      .isString()
+      .trim()
+      .notEmpty()
+      .withMessage('role is required')
+      .isLength({ max: 100 })
+      .withMessage('role must be 100 characters or fewer'),
     body('status').optional().isIn(STATUSES).withMessage(`status must be one of: ${STATUSES.join(', ')}`),
     body('dateApplied').optional().isISO8601().withMessage('dateApplied must be a valid date'),
     body('jobLink')
       .optional({ values: 'falsy' })
-      .isURL({ require_protocol: true })
-      .withMessage('jobLink must be a valid URL starting with http:// or https://'),
-    body('notes').optional().isString().withMessage('notes must be text'),
+      .isURL({ protocols: ['http', 'https'], require_protocol: true })
+      .withMessage('jobLink must be a valid URL starting with http:// or https://')
+      .isLength({ max: 2048 })
+      .withMessage('jobLink must be 2048 characters or fewer'),
+    body('notes')
+      .optional()
+      .isString()
+      .withMessage('notes must be text')
+      .isLength({ max: 1000 })
+      .withMessage('notes must be 1000 characters or fewer'),
   ];
 };
 
