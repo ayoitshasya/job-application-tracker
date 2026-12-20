@@ -25,22 +25,42 @@ function ApplicationForm({ application, onSave, onCancel }) {
   return (
     <form className="application-form" onSubmit={submit}>
       <h2>{application ? 'Edit application' : 'Add application'}</h2>
-      <input name="company" placeholder="Company" value={form.company} onChange={change} required />
-      <input name="role" placeholder="Role" value={form.role} onChange={change} required />
-      <select name="status" value={form.status} onChange={change}>
-        {STATUSES.map((s) => (
-          <option key={s} value={s}>
-            {s}
-          </option>
-        ))}
-      </select>
-      <input name="dateApplied" type="date" value={form.dateApplied} onChange={change} />
-      <input name="jobLink" placeholder="Job link (https://...)" value={form.jobLink} onChange={change} />
-      <textarea name="notes" placeholder="Notes" value={form.notes} onChange={change} />
-      <div>
-        <button type="submit">{application ? 'Save changes' : 'Add'}</button>
+
+      <div className="field">
+        <label htmlFor="company">Company</label>
+        <input id="company" name="company" placeholder="Acme Inc." value={form.company} onChange={change} required />
+      </div>
+      <div className="field">
+        <label htmlFor="role">Role</label>
+        <input id="role" name="role" placeholder="Frontend Developer" value={form.role} onChange={change} required />
+      </div>
+      <div className="field">
+        <label htmlFor="status">Status</label>
+        <select id="status" name="status" value={form.status} onChange={change}>
+          {STATUSES.map((s) => (
+            <option key={s} value={s}>
+              {s}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="field">
+        <label htmlFor="dateApplied">Date applied</label>
+        <input id="dateApplied" name="dateApplied" type="date" value={form.dateApplied} onChange={change} />
+      </div>
+      <div className="field full">
+        <label htmlFor="jobLink">Job link</label>
+        <input id="jobLink" name="jobLink" placeholder="https://..." value={form.jobLink} onChange={change} />
+      </div>
+      <div className="field full">
+        <label htmlFor="notes">Notes</label>
+        <textarea id="notes" name="notes" placeholder="Anything worth remembering" value={form.notes} onChange={change} />
+      </div>
+
+      <div className="form-actions">
+        <button type="submit">{application ? 'Save changes' : 'Add application'}</button>
         {application && (
-          <button type="button" onClick={onCancel}>
+          <button type="button" className="btn-secondary" onClick={onCancel}>
             Cancel
           </button>
         )}

@@ -1,100 +1,284 @@
+/* ==========================================================
+   Theme: every colour lives here as a variable.
+   ========================================================== */
+:root {
+  /* Base palette */
+  --color-page: #faf3eb;          /* very light tint of #F3E3D0 */
+  --color-card: #ffffff;
+  --color-border: #d2c4b4;        /* borders and dividers */
+  --color-panel: #aacddc;         /* soft panel highlights */
+  --color-accent: #81a6c6;        /* decorative only, never used as text */
+  --color-navy: #2f4a63;          /* header and primary buttons */
+  --color-navy-hover: #3e5f7d;    /* slightly lighter on hover */
+  --color-text: #1f2a37;          /* body text */
+  --color-text-muted: #4b5563;    /* secondary text, still good contrast */
+  --color-white: #ffffff;
+  --color-focus: #2f4a63;         /* focus ring colour */
+
+  /* Status colours: strong and separate from the base palette */
+  --status-applied: #2563eb;
+  --status-applied-tint: #eaf1fd;
+  --status-interview: #7c3aed;
+  --status-interview-tint: #f1eafe;
+  --status-offer: #15803d;
+  --status-offer-tint: #e6f5ec;
+  --status-rejected: #dc2626;
+  --status-rejected-tint: #fdecec;
+
+  /* "No update for 7+ days" warning (amber, different from every status) */
+  --stale-border: #d97706;
+  --stale-bg: #fff1cc;
+  --stale-text: #7c3a05;
+
+  /* Danger button */
+  --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
+
+  /* Shape and depth */
+  --radius: 12px;
+  --shadow-soft: 0 2px 8px rgba(47, 74, 99, 0.1);
+  --shadow-strong: 0 12px 32px rgba(15, 23, 42, 0.3);
+  --overlay: rgba(15, 23, 42, 0.6);
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: system-ui, sans-serif;
-  background: #f4f5f7;
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
   margin: 0;
 }
 
-.container {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 24px 16px;
+/* ---------- Header: solid navy with a thin accent line ---------- */
+.site-header {
+  background: var(--color-navy);
+  color: var(--color-white);
+  border-bottom: 4px solid var(--color-accent);
 }
 
+.header-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+.site-header h1 {
+  font-size: 1.6rem;
+}
+
+.site-header p {
+  margin: 4px 0 0;
+  font-weight: 500;
+  color: var(--color-white);
+  opacity: 0.9;
+}
+
+/* ---------- Page layout ---------- */
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* White card used for the form, filters and each application */
+.card,
 .application-form,
 .filter-bar {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: #fff;
-  padding: 16px;
-  border-radius: 8px;
-  margin-bottom: 16px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
 }
 
+/* ---------- Form ---------- */
+.application-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  /* thin soft-blue strip at the top of the form card */
+  border-top: 4px solid var(--color-panel);
+}
+
+.application-form h2 {
+  grid-column: 1 / -1;
+  font-size: 1.15rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label,
+.field > span {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+input,
+select,
+textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-white);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 500;
+  width: 100%;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Visible focus ring for keyboard and mouse users */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--color-navy);
+  background: var(--color-navy);
+  color: var(--color-white);
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+button:hover {
+  background: var(--color-navy-hover);
+}
+
+/* Secondary button: white with a navy outline */
+button.btn-secondary {
+  background: var(--color-white);
+  color: var(--color-navy);
+}
+
+button.btn-secondary:hover {
+  background: var(--color-page);
+}
+
+button.btn-danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+button.btn-danger:hover {
+  background: var(--color-danger-hover);
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+}
+
+.error {
+  color: var(--color-danger);
+  font-weight: 600;
+  background: var(--color-card);
+  border: 1px solid var(--color-danger);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+/* ---------- Filter bar ---------- */
 .filter-bar {
-  flex-direction: row;
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
 }
 
 .filter-bar input {
   flex: 1;
 }
 
-input,
-select,
-textarea {
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font: inherit;
+.filter-bar select {
+  width: auto;
+  min-width: 160px;
 }
 
-button {
-  padding: 6px 12px;
-  margin-right: 6px;
-  cursor: pointer;
-}
-
+/* ---------- Application list ---------- */
 .application-list {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 .application {
-  background: #fff;
-  border-left: 4px solid #ddd;
-  border-radius: 6px;
-  padding: 12px 16px;
-  margin-bottom: 10px;
-}
-
-/* No update for 7+ days */
-.application.stale {
-  background: #fff4e5;
-  border-left-color: #f59e0b;
-}
-
-.stale-label {
-  margin-left: 8px;
-  font-size: 0.8em;
-  color: #b45309;
-}
-
-.badge {
-  margin-left: 8px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-size: 0.8em;
-  background: #e5e7eb;
-}
-
-.badge.interview {
-  background: #dbeafe;
-}
-
-.badge.offer {
-  background: #dcfce7;
-}
-
-.badge.rejected {
-  background: #fee2e2;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 14px 18px;
+  margin-bottom: 12px;
 }
 
 .application-meta {
-  font-size: 0.85em;
-  color: #555;
-  margin: 4px 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin: 6px 0;
 }
 
-.error {
-  color: #b91c1c;
+.application-meta a {
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.application-notes {
+  margin: 6px 0 10px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .application-form {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+  }
+
+  .filter-bar select {
+    width: 100%;
+  }
+
+  .site-header h1 {
+    font-size: 1.3rem;
+  }
+
+  button {
+    margin-bottom: 6px;
+  }
 }

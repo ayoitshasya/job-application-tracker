@@ -56,8 +56,14 @@ function App() {
   };
 
   return (
-    <div className="container">
-      <h1>Job Application Tracker</h1>
+    <>
+      <header className="site-header">
+        <div className="header-inner">
+          <h1>Job Application Tracker</h1>
+          <p>Keep every application, status and follow-up in one place.</p>
+        </div>
+      </header>
+      <main className="container">
       {error && <p className="error">{error}</p>}
       {/* The key resets the form when switching between add and edit */}
       <ApplicationForm
@@ -73,7 +79,8 @@ function App() {
         onSearchChange={setSearch}
       />
       <ApplicationList applications={applications} onEdit={setEditing} onDelete={handleDelete} />
-    </div>
+      </main>
+    </>
   );
 }
 
