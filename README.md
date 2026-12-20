@@ -126,6 +126,8 @@ Then open http://localhost:8080. To stop everything:
 docker compose down
 ```
 
+![App running in Docker](docs/screenshots/14-docker-running.png)
+
 ## Tests
 
 ```bash
@@ -186,6 +188,7 @@ This is a small, personal, local app. Things I would do before deploying it:
 - **Smaller known issues.** Search results can arrive out of order on a slow network. If the server is down, the page shows a generic error instead of a clear "cannot reach the server" message. Calling the API directly with an empty body can return a duplicated validation message.
 - **Needs internet** for the Google Fonts link and for the first test run (mongodb-memory-server downloads a MongoDB binary).
 - **Dates** are shown as dd/mm/yyyy in UTC so they never shift by a day. There are no client side tests and no deployment yet.
+- **The Docker MongoDB has no authentication.** It is meant for local use only. A real deployment needs a database user, a password, and no public port.
 
 ## AI development experience
 
